@@ -1,0 +1,5 @@
+name: test the resuable code
+on: push
+jobs:
+  templateJob:
+  uses: ./.github/workflows/reusable.yaml
