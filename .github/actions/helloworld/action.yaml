@@ -1,0 +1,8 @@
+name: helloworld
+runs:
+  using: "composite"
+  steps:
+    - name: helloworld
+      shell: bash
+      run: echo "hello world"
+  

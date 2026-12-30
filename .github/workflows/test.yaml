@@ -1,0 +1,24 @@
+on: workflow_dispatch
+
+
+jobs:
+  initjob:
+    runs-on: ubuntu-latest
+    steps:
+      -  name: checkout
+         uses: actions/checkout@v7
+      -  name: useResusableCall
+         uses: ./.github/workflows/reusable.yaml
+      -  name: testconposite
+         uses: ./.github/actions/helloworld
+      
+  planjob:
+    needs: initjob
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+      - name: useResusableCall
+        uses: ./.github/workflows/reusable.yaml
+      - name: testconposite
+        uses: ./.github/actions/helloworld

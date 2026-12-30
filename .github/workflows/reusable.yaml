@@ -1,0 +1,10 @@
+on: workflow_call
+
+jobs:
+  firstjob:
+    runs-on: ubunutu-latest
+    steps:
+      - name: hello
+        run: echo "hello reusable code"
+      - name: secondworld
+        uses: ./.github/actions/secondworld
