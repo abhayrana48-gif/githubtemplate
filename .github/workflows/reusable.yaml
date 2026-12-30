@@ -4,7 +4,9 @@ jobs:
   firstjob:
     runs-on: ubunutu-latest
     steps:
-      - name: hello
-        run: echo "hello reusable code"
-      # - name: secondworld
-      #   uses: ./.github/actions/secondworld
+      -  name: checkout
+         uses: actions/checkout@v7
+      -  name: hello
+         run: echo "hello reusable code"
+      -  name: secondworld
+         uses: ./.github/actions/secondworld

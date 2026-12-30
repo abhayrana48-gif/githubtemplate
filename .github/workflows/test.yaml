@@ -3,22 +3,16 @@ on: workflow_dispatch
 
 jobs:
   initjob:
-    runs-on: ubuntu-latest
-    steps:
-      -  name: checkout
-         uses: actions/checkout@v7
-      -  name: useResusableCall
-         uses: ./.github/workflows/reusable.yaml
-      -  name: testconposite
-         uses: ./.github/actions/helloworld
+    uses: ./.github/workflows/reusable.yaml
+
       
   planjob:
     needs: initjob
-    runs-on: ubuntu-latest
-    steps:
-      - name: checkout
-        uses: actions/checkout@v7
-      - name: useResusableCall
-        uses: ./.github/workflows/reusable.yaml
-      - name: testconposite
-        uses: ./.github/actions/helloworld
+    uses: ./.github/workflows/reusable.yaml
+    # steps:
+    #   # - name: checkout
+    #   #   uses: actions/checkout@v7
+    #   # - name: useResusableCall
+    #   #   uses: ./.github/workflows/reusable.yaml
+    #   - name: testconposite
+    #     uses: ./.github/actions/helloworld
