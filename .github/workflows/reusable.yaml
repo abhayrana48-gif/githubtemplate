@@ -2,7 +2,7 @@ on: workflow_call
 
 jobs:
   firstjob:
-    runs-on: ubunutu-latest
+    runs-on: ubuntu-latest
     steps:
       -  name: checkout
          uses: actions/checkout@v7
